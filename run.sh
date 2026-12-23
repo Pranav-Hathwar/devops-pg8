@@ -11,8 +11,8 @@ minikube status >/dev/null 2>&1 || minikube start --driver=docker
 minikube status
 k get namespace devops-pg8 >/dev/null 2>&1 || k create namespace devops-pg8
 until k get serviceaccount default -n devops-pg8 >/dev/null 2>&1; do sleep 1; done
-k apply -n devops-pg8 -f nodejs-configmap.yaml
-k apply -n devops-pg8 -f nodejs-pod.yaml
+k apply -n devops-pg8 -f python-configmap.yaml
+k apply -n devops-pg8 -f python-pod.yaml
 k wait -n devops-pg8 --for=condition=Ready pod/program-8 --timeout=900s
 k get -n devops-pg8 pods
 port=3000

@@ -1,8 +1,8 @@
 minikube start --driver=docker
 minikube status
 
-minikube kubectl -- apply -f nodejs-configmap.yaml
-minikube kubectl -- apply -f nodejs-pod.yaml
+minikube kubectl -- apply -f python-configmap.yaml
+minikube kubectl -- apply -f python-pod.yaml
 
 minikube kubectl -- get pods
 

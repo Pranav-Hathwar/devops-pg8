@@ -3,12 +3,12 @@ kind: Pod
 metadata:
   name: program-8
   labels:
-    app: nodejs
+    app: python
 spec:
   containers:
-  - name: nodejs
-    image: node:18
-    command: ["node", "/usr/src/app/server.js"]
+  - name: python
+    image: python:3.12-alpine
+    command: ["python", "/usr/src/app/app.py"]
     volumeMounts:
     - name: app-code
       mountPath: /usr/src/app
@@ -17,4 +17,4 @@ spec:
   volumes:
   - name: app-code
     configMap:
-      name: nodejs-app-config
+      name: python-app-config
